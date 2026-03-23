@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Tic-tac-toe</title>
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+}
+
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(8px);
+}
+
+
+.logo{
+display:flex;
+align-items:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.logo a{
+color:white;
+text-decoration:none;
+display:flex;
+align-items:center;
+}
+
+.logo .icon{
+display:flex;margin-right:10px;
+}
+
+.logo .icon span{
+display:block;width:6px;margin-right:3px;
+background:#00d2ff;border-radius:3px;
+}
+.logo .icon span:nth-child(1){height:10px;}
+.logo .icon span:nth-child(2){height:16px;}
+.logo .icon span:nth-child(3){height:22px;}
+
+nav{
+display:flex;
+gap:8px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+padding:6px 12px;
+border-radius:8px;
+background:rgba(255,255,255,0.08);
+transition:0.2s;
+}
+
+nav a:hover{
+background:rgba(255,255,255,0.2);
+transform:translateY(-2px);
+}
+
+nav a:active{
+transform:scale(0.95);
+background:rgba(255,255,255,0.3);
+}
+
+
+#volumeDisplay{
+font-size:40px;
+margin:20px;
+}
+
+#board{
+display:grid;
+grid-template-columns: repeat(3, 100px);
+grid-gap:5px;
+justify-content:center;
+margin-top:40px;
+}
+.cell{
+width:100px;
+height:100px;
+background:rgba(255,255,255,0.1);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px;
+cursor:pointer;
+transition:0.2s;
+}
+.cell:hover{
+background:rgba(255,255,255,0.2);
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<a href="html.html">
+<div class="icon"><span></span><span></span><span></span></div>
+VolumeSite
+</a>
+</div>
+
+<nav>
+<a href="html2.html">1</a>
+<a href="html3.html">2</a>
+<a href="html4.html">3</a>
+<a href="html5.html">4</a>
+<a href="html6.html">5</a>
+<a href="html7.html">6</a>
+<a href="html8.html">7</a>
+<a href="html9.html">8</a>
+<a href="html10.html">9</a>
+<a href="html11.html">10</a>
+</nav>
+</header>
+
+<div id="volumeDisplay">50%</div>
+<div id="board"></div>
+
+<script>
+let volume = 50;
+const volumeDisplay = document.getElementById("volumeDisplay");
+const board = document.getElementById("board");
+let cells = [];
+let boardState = ["","","","","","","","",""];
+
+function updateVolume(add){
+    volume += add;
+    if(volume > 100) volume = 100;
+    if(volume < 0) volume = 0;
+    volumeDisplay.innerText = volume + "%";
+}
+
+function checkWin(player){
+    const wins = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+    return wins.some(line => line.every(i => boardState[i] === player));
+}
+
+function resetBoard(){
+    boardState = ["","","","","","","","",""];
+    cells.forEach(c => c.innerText = "");
+}
+
+
+function botMove(){
+    let empty = boardState.map((v,i)=>v===""?i:null).filter(v=>v!==null);
+    if(empty.length===0){
+        alert("Drow");
+        resetBoard();
+        return;
+    }
+
+    
+    for(let i of empty){
+        boardState[i]="O";
+        if(checkWin("O")){
+            cells[i].innerText="O";
+            alert("Loss");
+            updateVolume(-5);
+            resetBoard();
+            return;
+        }
+        boardState[i]="";
+    }
+
+
+    for(let i of empty){
+        boardState[i]="X";
+        if(checkWin("X")){
+            boardState[i]="O";
+            cells[i].innerText="O";
+            return;
+        }
+        boardState[i]="";
+    }
+
+
+    let move = empty[Math.floor(Math.random()*empty.length)];
+    boardState[move]="O";
+    cells[move].innerText="O";
+
+
+    if(boardState.every(c=>c!=="")){
+        alert("Drow");
+        resetBoard();
+    }
+}
+
+function createBoard(){
+    for(let i=0;i<9;i++){
+        let cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.addEventListener("click", ()=>{
+            if(boardState[i]!=="") return;
+            boardState[i]="X";
+            cell.innerText="X";
+
+            if(checkWin("X")){
+                alert("Win");
+                updateVolume(5);
+                resetBoard();
+                return;
+            }
+
+            botMove();
+        });
+        board.appendChild(cell);
+        cells.push(cell);
+    }
+}
+
+createBoard();
+</script>
+
+</body>
+</html>

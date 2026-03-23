@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Bird Game</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+height:100vh;
+overflow:hidden;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(8px);
+}
+
+.logo{
+display:flex;
+align-items:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.logo a{
+color:white;
+text-decoration:none;
+display:flex;
+align-items:center;
+}
+
+.logo .icon{
+display:flex;
+margin-right:10px;
+}
+
+.logo .icon span{
+display:block;
+width:6px;
+margin-right:3px;
+background:#00d2ff;
+border-radius:3px;
+}
+
+.logo .icon span:nth-child(1){height:10px;}
+.logo .icon span:nth-child(2){height:16px;}
+.logo .icon span:nth-child(3){height:22px;}
+
+nav{
+display:flex;
+gap:8px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+padding:6px 12px;
+border-radius:8px;
+background:rgba(255,255,255,0.08);
+transition:0.2s;
+}
+
+nav a:hover{
+background:rgba(255,255,255,0.2);
+transform:translateY(-2px);
+}
+
+nav a:active{
+transform:scale(0.95);
+background:rgba(255,255,255,0.3);
+}
+
+#volumeDisplay{
+position:absolute;
+top:80px;
+width:100%;
+text-align:center;
+font-size:50px;
+font-weight:bold;
+}
+
+#bird{
+position:absolute;
+width:90px;
+}
+
+#slingshot{
+position:absolute;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+width:140px;
+}
+
+#stone{
+position:absolute;
+width:18px;
+height:18px;
+background:#9f9f9f;
+border: 6px solid rgb(91, 91, 91);
+border-radius:50%;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<a href="html.html">
+<div class="icon"><span></span><span></span><span></span></div>
+VolumeSite
+</a>
+</div>
+
+<nav>
+<a href="html2.html">1</a>
+<a href="html3.html">2</a>
+<a href="html4.html">3</a>
+<a href="html5.html">4</a>
+<a href="html6.html">5</a>
+<a href="html7.html">6</a>
+<a href="html8.html">7</a>
+<a href="html9.html">8</a>
+<a href="html10.html">9</a>
+<a href="html11.html">10</a>
+</nav>
+</header>
+
+<div id="volumeDisplay">0%</div>
+
+<img id="bird" src="birds_PNG28.png">
+<img id="slingshot" src="OIP-1613553842-Photoroom.png">
+<div id="stone"></div>
+
+<script>
+const bird = document.getElementById("bird")
+const stone = document.getElementById("stone")
+const volumeDisplay = document.getElementById("volumeDisplay")
+
+let birdX = -120
+let birdSpeed = 3 
+let birdTimer
+let isShooting = false
+
+function startBird(){
+    birdX = -120
+    bird.style.left = birdX + "px"
+    bird.style.top = (Math.random()*250 + 150) + "px"
+
+
+    birdSpeed = Math.random()*3 + 6 
+
+    if(birdTimer) clearInterval(birdTimer)
+
+    birdTimer = setInterval(()=>{
+        birdX += birdSpeed
+        bird.style.left = birdX + "px"
+
+        if(birdX > window.innerWidth){
+            clearInterval(birdTimer)
+            setTimeout(startBird, 800)
+        }
+    },20)
+}
+
+startBird()
+
+document.addEventListener("click", function(e){
+    if(isShooting) return
+    isShooting = true
+
+    let startX = window.innerWidth/2
+    let startY = window.innerHeight - 90
+
+    stone.style.left = startX + "px"
+    stone.style.top = startY + "px"
+    stone.style.display = "block"
+
+    let x = startX
+    let y = startY
+
+    let targetX = e.clientX
+    let targetY = e.clientY
+
+    let dx = targetX - startX
+    let dy = targetY - startY
+    let length = Math.sqrt(dx*dx + dy*dy)
+
+    let speed = 5
+    dx = (dx/length)*speed
+    dy = (dy/length)*speed
+
+    let shot = setInterval(()=>{
+        x += dx
+        y += dy
+
+        stone.style.left = x + "px"
+        stone.style.top = y + "px"
+
+        let birdRect = bird.getBoundingClientRect()
+        let stoneRect = stone.getBoundingClientRect()
+
+        if(stoneRect.left < birdRect.right &&
+           stoneRect.right > birdRect.left &&
+           stoneRect.top < birdRect.bottom &&
+           stoneRect.bottom > birdRect.top){
+            clearInterval(shot)
+            clearInterval(birdTimer)
+
+            bird.style.transition = "0.5s"
+            bird.style.top = "100vh"
+
+            let volume = Math.floor(Math.random()*101)
+            volumeDisplay.innerText = volume + "%"
+
+            stone.style.display = "none"
+            isShooting = false
+
+            setTimeout(()=>{
+                bird.style.transition = ""
+                startBird()
+            },1000)
+        }
+
+        if(x<0 || x>window.innerWidth || y<0){
+            clearInterval(shot)
+            stone.style.display = "none"
+            isShooting = false
+        }
+
+    },16)
+})
+</script>
+
+</body>
+</html>

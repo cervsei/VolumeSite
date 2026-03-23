@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Wheel</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* Шапка */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(8px);
+}
+
+/* Лого */
+.logo{
+  display:flex;
+  align-items:center;
+  font-size:22px;
+  font-weight:bold;
+}
+.logo a{
+  color:white;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+}
+.logo .icon{
+  display:flex;
+  margin-right:10px;
+}
+.logo .icon span{
+  display:block;
+  width:6px;
+  margin-right:3px;
+  background:#00d2ff;
+  border-radius:3px;
+}
+.logo .icon span:nth-child(1){height:10px;}
+.logo .icon span:nth-child(2){height:16px;}
+.logo .icon span:nth-child(3){height:22px;}
+
+/* Навигация справа */
+nav{
+  display:flex;
+  gap:8px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  padding:6px 12px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.08);
+  transition:0.2s;
+}
+nav a:hover{
+  background:rgba(255,255,255,0.2);
+  transform:translateY(-2px);
+}
+nav a:active{
+  transform:scale(0.95);
+  background:rgba(255,255,255,0.3);
+}
+
+/* Громкость */
+#volumeDisplay{
+  position:absolute;
+  top:90px;
+  width:100%;
+  text-align:center;
+  font-size:50px;
+  font-weight:bold;
+  z-index:5;
+}
+
+/* Колесо */
+#wheelWrapper{
+  position:absolute;
+  top:55%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+#wheelBox{
+  position:relative;
+  width:360px;
+  height:360px;
+}
+
+#pointer {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg); /* поворот, чтобы вершина смотрела на центр колеса */
+  width: 0;
+  height: 0;
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  border-left: 30px solid white;
+  z-index: 10;
+}
+
+
+/* Canvas колесо */
+canvas{
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+
+#spinBtn{
+  position:absolute;
+  top:calc(55% + 270px);
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  background:rgba(0,0,0,0.35);
+  color:rgb(255, 255, 255);
+  cursor:pointer;
+  transition:0.2s;
+}
+#spinBtn:hover{
+  background:#1d1d1d;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<a href="html.html">
+<div class="icon"><span></span><span></span><span></span></div>
+VolumeSite
+</a>
+</div>
+<nav>
+<a href="html2.html">1</a>
+<a href="html3.html">2</a>
+<a href="html4.html">3</a>
+<a href="html5.html">4</a>
+<a href="html6.html">5</a>
+<a href="html7.html">6</a>
+<a href="html8.html">7</a>
+<a href="html9.html">8</a>
+<a href="html10.html">9</a>
+<a href="html11.html">10</a>
+</nav>
+</header>
+
+<div id="volumeDisplay">0%</div>
+
+<div id="wheelWrapper">
+  <div id="wheelBox">
+    <div id="pointer"></div>
+    <canvas id="wheel" width="360" height="360"></canvas>
+  </div>
+</div>
+
+<button id="spinBtn">Spin</button>
+
+<script>
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const display = document.getElementById("volumeDisplay");
+
+const total = 101;
+const slice = 360/total;
+const radius = 180;
+let rotation = 0;
+
+for(let i=0;i<total;i++){
+  let start = i*slice*Math.PI/180;
+  let end = (i+1)*slice*Math.PI/180;
+  ctx.fillStyle = i%2===0 ? "#fff" : "#ccc";
+  ctx.beginPath();
+  ctx.moveTo(radius,radius);
+  ctx.arc(radius,radius,radius,start,end);
+  ctx.fill();
+  ctx.save();
+  ctx.translate(radius,radius);
+  ctx.rotate(start+(end-start)/2);
+  ctx.fillStyle="#000";
+  ctx.font="9px Arial";
+  ctx.textAlign="right";
+  ctx.fillText(i,radius-8,3);
+  ctx.restore();
+}
+
+document.getElementById("spinBtn").onclick = ()=>{
+  const target = Math.floor(Math.random()*101);
+  const targetAngle = target*slice + slice/2;
+  const current = rotation%360;
+
+  let delta = 0 - targetAngle - current;
+  if(delta<0) delta+=360;
+  rotation += 360*5 + delta;
+  canvas.style.transition="transform 4s cubic-bezier(0.25,1,0.5,1)";
+  canvas.style.transform=`rotate(${rotation}deg)`;
+  setTimeout(()=>{
+    display.innerText = target + "%";
+  },4000);
+};
+</script>
+</body>
+</html>

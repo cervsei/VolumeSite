@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Application form</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+  height:100vh;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(8px);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.logo a{
+  color:rgb(255, 255, 255);
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+}
+
+.logo .icon{
+  display:flex;margin-right:10px;
+}
+
+.logo .icon span{
+  display:block;width:6px;margin-right:3px;
+  background:#00d2ff;
+  border-radius:3px;
+}
+.logo .icon span:nth-child(1){height:10px;}
+.logo .icon span:nth-child(2){height:16px;}
+.logo .icon span:nth-child(3){height:22px;}
+
+nav{
+  display:flex;
+  gap:8px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  padding:6px 12px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.08);
+  transition:0.2s;
+}
+
+nav a:hover{
+  background:rgba(255,255,255,0.2);
+  transform:translateY(-2px);
+}
+
+/* GENERAL */
+h1{
+  margin-top:50px;
+  font-size:32px;
+  font-weight:bold;
+}
+
+form, #actionBox, #codeBox, #likeBox, #captchaBox{
+  margin-top:40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+
+input{
+  padding:10px 15px;
+  width:250px;
+  border-radius:8px;
+  border:none;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  font-size:16px;
+}
+
+input::placeholder{
+  color: rgba(255,255,255,0.7);
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:rgba(255,255,255,0.3);
+  transform:scale(1.05);
+}
+
+/* NO BUTTON */
+#noBtn{
+  position:absolute;
+}
+
+#yesBtn{
+  position:left;
+  justify-content: left;
+  align-items: left;
+}
+
+/* YES/NO ALIGN */
+#likeBox div{
+  display:flex;
+  justify-content:center;
+  gap:50px;
+  margin-top:15px;
+}
+
+/* CAPTCHA IMAGE ABOVE INPUT */
+#captchaImg{
+  margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="html.html">
+      <div class="icon"><span></span><span></span><span></span></div>
+      VolumeSite
+    </a>
+  </div>
+  <nav>
+    <a href="html2.html">1</a>
+    <a href="html3.html">2</a>
+    <a href="html4.html">3</a>
+    <a href="html5.html">4</a>
+    <a href="html6.html">5</a>
+    <a href="html7.html">6</a>
+    <a href="html8.html">7</a>
+    <a href="html9.html">8</a>
+    <a href="html10.html">9</a>
+    <a href="html11.html">10</a>
+  </nav>
+</header>
+
+
+
+<!-- STEP 1: Registration -->
+<form id="regForm">
+    <h1>Do you want to change the sound on your device simply? Welcome to our website!</h1>
+  <input type="text" placeholder="First Name">
+  <input type="text" placeholder="Last Name">
+  <input type="number" placeholder="Age">
+  <input type="text" placeholder="Email">
+  <input type="text" placeholder="IP Address">
+  <button type="submit">Submit</button>
+</form>
+
+<!-- STEP 2: Choose action -->
+<div id="actionBox" style="display:none;">
+  <h1>What do you want to do?</h1>
+  <button id="increase">Increase Volume</button>
+  <button id="decrease">Decrease Volume</button>
+</div>
+
+<!-- STEP 3: Enter code -->
+<div id="codeBox" style="display:none;">
+    <h1>Enter the code from your email</h1>
+  <input type="text" placeholder="Enter code">
+  <button id="submitCode">Submit</button>
+</div>
+
+<div id="likeBox" style="display:none;">
+  <h1>Do you like our site?</h1>
+  <div>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+
+  <input type="text" id="reviewInput" placeholder="Write your review here" style="margin-top:20px; width:250px;">
+</div>
+
+
+<div id="captchaBox" style="display:none; flex-direction:column;">
+    <h1>Please, enter the captcha</h1>
+  <img id="captchaImg" src="kak_pishut04-2.png" width="300" alt="captcha">
+  <input type="text" placeholder="Enter captcha">
+  <button id="submitCaptcha">Submit</button>
+</div>
+
+<div id="finalMessage" style="display:none;">
+  <h1>Internet issue detected, please check your connection and try again.</h1>
+</div>
+
+<script>
+window.onload = ()=>{
+  document.getElementById("regForm").reset();
+};
+
+const regForm = document.getElementById("regForm");
+const actionBox = document.getElementById("actionBox");
+const codeBox = document.getElementById("codeBox");
+const likeBox = document.getElementById("likeBox");
+const captchaBox = document.getElementById("captchaBox");
+const finalMessage = document.getElementById("finalMessage");
+
+const increaseBtn = document.getElementById("increase");
+const decreaseBtn = document.getElementById("decrease");
+const submitCode = document.getElementById("submitCode");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const submitCaptcha = document.getElementById("submitCaptcha");
+
+
+regForm.addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const inputs = Array.from(regForm.querySelectorAll("input"));
+  const filled = inputs.some(i=>i.value.trim()!=="");
+  if(!filled){alert("Fill at least one field"); return;}
+  regForm.style.display="none";
+  actionBox.style.display="block";
+});
+
+[increaseBtn,decreaseBtn].forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    actionBox.style.display="none";
+    codeBox.style.display="block";
+  
+    codeBox.querySelector("input").value = "";
+  });
+});
+
+
+submitCode.addEventListener("click",()=>{
+  const codeInput = codeBox.querySelector("input");
+  if(codeInput.value.trim()===""){alert("Enter something"); return;}
+  codeBox.style.display="none";
+  likeBox.style.display="block";
+});
+
+
+function moveNoButton(){
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+  const x = Math.random()*maxX;
+  const y = Math.random()*maxY;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+yesBtn.addEventListener("click", ()=>{
+  likeBox.style.display="none";
+  captchaBox.style.display="flex";
+ 
+  captchaBox.querySelector("input").value = "";
+});
+
+submitCaptcha.addEventListener("click", ()=>{
+  const captchaInput = captchaBox.querySelector("input");
+  if(captchaInput.value.trim()===""){alert("Enter something"); return;}
+  captchaBox.style.display="none";
+  finalMessage.style.display="block";
+});
+</script>
+
+</body>
+</html>
